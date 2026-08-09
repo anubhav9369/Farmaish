@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>फ़रमाइश · Farmaish — Vintage Stereo Cassette Recorder</title>
+<meta name="description" content="A vintage Indian stereo cassette recorder you can actually operate. Pick a tape, push play, and sink into the room it came from." />
+
+<!-- Optional: anonymous realtime presence. Fill both to switch it on. -->
+<meta name="supabase-url" content="" />
+<meta name="supabase-publishable-key" content="" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d1d1f'/%3E%3Crect x='4' y='9' width='24' height='14' rx='2' fill='%23e8dcc0'/%3E%3Ccircle cx='11.5' cy='16' r='3' fill='%231d1d1f'/%3E%3Ccircle cx='20.5' cy='16' r='3' fill='%231d1d1f'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/deck.css" />
+<link rel="stylesheet" href="css/shelf.css" />
+</head>
+<body>
+
+<section class="hero" id="hero">
+
+  <!-- ============================================================
+       THE ROOM
+       A tape carries the place it belongs to. Drop an mp4 in media/,
+       name it on the tape in js/data.js, and it plays here. With no
+       video the procedural room stands in, tinted to the tape.
+       ============================================================ -->
+  <div class="room" id="room" aria-hidden="true">
+    <video class="room__video" id="roomVideo" muted loop playsinline preload="auto"></video>
+    <div class="room__proc" id="roomProc"></div>
+  </div>
+  <div class="room__scrim" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============================== HEAD =============================== -->
+  <header class="head">
+    <span class="head__badge">REC 2001</span>
+    <h1 class="head__title" lang="hi">फ़रमाइश</h1>
+    <span class="head__badge">REWIND KARO</span>
+  </header>
+
+  <!-- ======================== THE RECORDER (3D) ======================== -->
+  <div class="stage" id="stage">
+    <div class="deck" id="deck">
+      <div class="deck__box" id="deckBox">
+
+        <div class="face face--back"></div>
+        <div class="face face--left"></div>
+        <div class="face face--right"></div>
+        <div class="face face--bottom"></div>
+
+        <!-- ---------------------- TOP PLATE ---------------------- -->
+        <div class="face face--top">
+          <div class="plate">
+            <div class="handle" aria-hidden="true"><span></span></div>
+            <div class="plate__front">
+              <div class="keys" id="keys" aria-label="Transport"></div>
+              <div class="topknobs" aria-hidden="true"><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------------------- FRONT FACE ---------------------- -->
+        <div class="face face--front">
+
+          <!-- tuning strip across the top -->
+          <div class="dialbar">
+            <span class="dialbar__cap">STEREO</span>
+            <div class="dial" id="dial">
+              <div class="dial__scale" id="dialScale"></div>
+              <div class="dial__marker" id="dialMarker"></div>
+              <div class="dial__glass"></div>
+              <div class="dial__grab" id="dialGrab" role="slider" tabindex="0"
+                   aria-label="Tuning" aria-valuemin="88" aria-valuemax="108" aria-valuenow="94.3"></div>
+            </div>
+            <span class="readout">
+              <b id="readoutFreq">94.3</b><i id="readoutUnit">MHz</i>
+            </span>
+            <span class="dialbar__cap dialbar__cap--r">TUNING</span>
+          </div>
+
+          <!-- speaker · cassette · speaker -->
+          <div class="mid">
+            <div class="spk" aria-hidden="true"><i></i></div>
+
+            <div class="bay">
+              <span class="bay__cap">STEREO CASSETTE RECORDER <b>AUTO STOP</b></span>
+
+              <div class="cassette" id="cassette">
+                <div class="cassette__door" id="door">
+                  <div class="win">
+                    <div class="win__empty" id="winEmpty">NO TAPE</div>
+                    <div class="tapeface" id="tapeface">
+                      <div class="tapeface__label">
+                        <span class="tapeface__brand" id="tfBrand">CHROME 90</span>
+                        <span class="tapeface__name" id="tfName"></span>
+                        <span class="tapeface__side" id="tfSide">SIDE A</span>
+                      </div>
+                      <div class="reels">
+                        <div class="reel" id="reelL"><i></i></div>
+                        <div class="reel" id="reelR"><i></i></div>
+                      </div>
+                    </div>
+                    <div class="win__glass"></div>
+                  </div>
+                  <div class="cassette__grip" aria-hidden="true"></div>
+                </div>
+                <div class="leds" aria-hidden="true">
+                  <i class="led led--rec" id="ledRec"></i>
+                  <i class="led" id="ledL"></i>
+                  <i class="led" id="ledR"></i>
+                </div>
+                <div class="counter" id="counter" aria-label="Tape counter">000</div>
+              </div>
+
+              <span class="bay__boost">DYNAMIC BASS BOOST</span>
+            </div>
+
+            <div class="spk" aria-hidden="true"><i></i></div>
+          </div>
+
+          <!-- switches · knobs · badge -->
+          <div class="low">
+            <div class="fnzone">
+              <div class="switchbank switchbank--band" id="bandBank" role="radiogroup" aria-label="Band"></div>
+              <span class="low__cap">FUNCTION</span>
+              <div class="switchbank" id="fnBank" role="radiogroup" aria-label="Function"></div>
+            </div>
+
+            <div class="knobzone">
+              <span class="jack" aria-hidden="true"><i></i>PHONES</span>
+              <div class="knob" id="volKnob" role="slider" tabindex="0"
+                   aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+                <i></i><span>VOLUME</span>
+              </div>
+              <div class="knob" id="toneKnob" role="slider" tabindex="0"
+                   aria-label="Tone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+                <i></i><span>TONE</span>
+              </div>
+            </div>
+
+            <div class="badge">
+              <b>PHILIPS</b><span>MADE IN INDIA</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= BOTTOM ============================== -->
+  <div class="hero__bottom">
+
+    <div class="shelf" id="shelf" aria-label="Tape shelf">
+      <div class="shelf__rack" id="rack"></div>
+    </div>
+
+    <!-- ===================== TRANSPORT BAR =========================
+         Now playing, a real draggable scrubber, and skip controls.
+         The YouTube player only appears when a tape falls back to it;
+         it has to stay visible and roughly untransformed or YouTube
+         throttles it. JioSaavn needs no visible element at all. -->
+    <div class="nowbar" id="nowbar" hidden>
+
+      <div class="nowbar__top">
+        <span class="nowbar__dot" id="ytDot" aria-hidden="true"></span>
+        <strong id="ytTitle">—</strong>
+        <span class="nowbar__artist" id="nowArtist"></span>
+        <span class="nowbar__msg" id="ytMsg"></span>
+        <span class="nowbar__src" id="nowSrc"></span>
+      </div>
+
+      <div class="nowbar__seek">
+        <span class="nowbar__time" id="nowAt">0:00</span>
+        <div class="scrub" id="scrub" role="slider" tabindex="0"
+             aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="scrub__track"><i class="scrub__fill" id="scrubFill"></i></div>
+          <span class="scrub__knob" id="scrubKnob"></span>
+        </div>
+        <span class="nowbar__time" id="nowEnd">0:00</span>
+      </div>
+
+      <div class="nowbar__row">
+        <button id="ytPrev"  type="button" aria-label="Previous song" title="Previous song">&#9198;</button>
+        <button id="seekBack" type="button" aria-label="Back 10 seconds" title="Back 10 seconds">&#8630;<b>10</b></button>
+        <button id="ytPlay"  type="button" class="is-play" aria-label="Play or pause">&#9654;</button>
+        <button id="seekFwd" type="button" aria-label="Forward 10 seconds" title="Forward 10 seconds">&#8631;<b>10</b></button>
+        <button id="ytNext"  type="button" aria-label="Next song" title="Next song">&#9197;</button>
+
+        <div class="nowbar__stage" id="ytStage" hidden>
+          <div id="ytPlayer"></div>
+          <div class="nowbar__fallback" id="ytFallback" hidden><b>!</b></div>
+        </div>
+
+        <a id="ytOpen" href="#" target="_blank" rel="noopener" hidden aria-label="Open source">&#9741;</a>
+      </div>
+
+      <div class="nowbar__bar"><i id="ytBar"></i></div>
+    </div>
+
+    <p class="credit">फ़रमाइश · a desi tape deck for the browser</p>
+  </div>
+
+  <!-- ============================== HINTS ============================== -->
+  <div class="hint" id="hint" hidden>
+    <p id="hintText"></p>
+    <button type="button" id="hintClose">Theek hai</button>
+  </div>
+
+  <div class="presence" id="presence" hidden>
+    <i aria-hidden="true"></i><span id="presenceText"></span>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/room.js"></script>
+<script src="js/saavn.js"></script>
+<script src="js/youtube.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/app.js"></script>
+<script src="js/presence.js"></script>
+</body>
+</html>

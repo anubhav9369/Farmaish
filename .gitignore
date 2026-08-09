@@ -1,0 +1,14 @@
+# Original camera/phone videos. The compressed, audio-stripped versions
+# in media/ are what the site actually uses, so these 19MB of source
+# files would only bloat the repo and every deployment.
+/*.mp4
+!media/*.mp4
+
+# Throwaway verification harnesses
+_*.mjs
+
+# Local
+node_modules/
+.DS_Store
+.vercel
+.netlify

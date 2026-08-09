@@ -1,0 +1,12 @@
+{
+  "name": "farmaish",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A vintage Indian stereo cassette recorder you can operate in the browser.",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,27 @@
+# Netlify config. The site is static; only /api/saavn needs to run
+# server-side, because JioSaavn sends no CORS headers.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  # Nothing to build. Files are served as they are.
+  command = ""
+
+# The front end always calls /api/saavn. On Vercel that path is a
+# function by convention; here it is rewritten to the Netlify one, so
+# the same code runs on either host.
+[[redirects]]
+  from = "/api/saavn"
+  to = "/.netlify/functions/saavn"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
